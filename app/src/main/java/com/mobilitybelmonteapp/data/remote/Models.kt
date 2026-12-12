@@ -26,7 +26,7 @@ data class ViajeRequest(
     val origenDireccion: String,
     val origenLat: Double,
     val origenLng: Double,
-    val destienoDireccion: String,
+    val destinoDireccion: String,
     val destinoLat: Double,
     val destinoLng: Double,
     val numeroVuelo: String? = null
@@ -43,13 +43,19 @@ data class ViajeResponse(
     val origenDireccion: String,
     val origenLat: Double,
     val origenLng: Double,
-    val destienoDireccion: String,
+    val destinoDireccion: String,
     val destinoLat: Double,
     val destinoLng: Double,
     val numeroVuelo: String?,
-    val estado: EstadoViaje
+    val estado: EstadoViaje,
+    val codigoQr: String? = null
 )
 
+data class HistorialResponse(
+    val viajeId: Long?,
+    val estado: EstadoViaje,
+    val fechaCambio: String
+)
 data class ConductorResponse(
     val id: Long?,
     val nombre: String,
@@ -64,6 +70,8 @@ data class AsignarRequest(
 data class EstadoRequest(
     val estado: EstadoViaje
 )
+
+data class AbordajeResquest(val codigoQr: String, val conductorId: Long)
 
 data class ErrorResponse(
     val status: Int,

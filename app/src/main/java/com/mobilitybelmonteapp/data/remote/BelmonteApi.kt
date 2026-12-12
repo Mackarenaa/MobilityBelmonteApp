@@ -1,6 +1,7 @@
 package com.mobilitybelmonteapp.data.remote
 
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.PATCH
 import retrofit2.http.POST
@@ -27,11 +28,20 @@ interface BelmonteApi {
     @GET("api/viajes/pendientes")
     suspend fun pendientes() : List<ViajeResponse>
 
+    @GET("api/viajes/historial")
+    suspend fun historial(@Query("ids") ids: String): List<HistorialResponse>
+
     @PUT("api/viajes/{id}/asignar")
     suspend fun asignar (@Path("id") id: Long, @Body req: AsignarRequest) : ViajeResponse
 
     @PATCH("api/viajes/{id}/estado")
     suspend fun cambiarEstado (@Path ("id") id: Long, @Body req: EstadoRequest) : ViajeResponse
+
+    @POST("api/viajes/abordaje")
+    suspend fun abordaje(@Body req: AbordajeResquest): ViajeResponse
+
+    @DELETE("api/viajes/{id}")
+    suspend fun cancelarViaje(@Path("id") id: Long)
 
     @GET("api/conductores/disponibles")
     suspend fun conductoresDisponibles() : List<ConductorResponse>
